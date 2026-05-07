@@ -181,17 +181,41 @@ export default function DesignSystemPage() {
                   <div className="flex flex-wrap gap-3">
                     {group.swatches.map(({ name, hex, light }) => {
                       const copied = copiedHex === hex
+                      const iconColor = light ? '#3D4F60' : '#FFFFFF'
                       return (
                         <div key={name} className="flex flex-col gap-1.5 w-28">
                           <button
                             onClick={() => copyColor(hex)}
                             title={`Copy ${hex}`}
-                            className="h-20 w-full rounded-lg border border-neutral-200 flex flex-col justify-end p-2.5 text-left transition-all hover:scale-105 hover:shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
+                            className="group relative h-20 w-full rounded-lg border border-neutral-200 flex flex-col justify-end p-2.5 text-left transition-all hover:scale-105 hover:shadow-md active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2"
                             style={{ backgroundColor: hex }}
                           >
+                            {/* hover / copied overlay */}
+                            <div
+                              className={[
+                                'absolute inset-0 rounded-lg flex items-center justify-center transition-opacity',
+                                light ? 'bg-black/10' : 'bg-white/15',
+                                copied ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
+                              ].join(' ')}
+                            >
+                              <div className={`w-8 h-8 rounded-full flex items-center justify-center ${light ? 'bg-black/15' : 'bg-white/20'}`}>
+                                {copied ? (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <polyline points="20 6 9 17 4 12" />
+                                  </svg>
+                                ) : (
+                                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke={iconColor} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                                  </svg>
+                                )}
+                              </div>
+                            </div>
+
+                            {/* hex label */}
                             <span
-                              className="text-[10px] font-mono leading-tight transition-opacity"
-                              style={{ color: light ? '#3D4F60' : '#FFFFFF' }}
+                              className="relative text-[10px] font-mono leading-tight"
+                              style={{ color: iconColor }}
                             >
                               {copied ? '✓ Copied!' : hex}
                             </span>
